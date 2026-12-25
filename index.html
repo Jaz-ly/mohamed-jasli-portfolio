@@ -3,19 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Mohamed Jasli, an Electronics and Telecommunication Engineering Technology student focused on automation, robotics, and embedded systems.">
-  <title>Mohamed Jasli | Engineering Portfolio</title>
+  <meta name="description" content="Mohamed Jasli's portfolio in electronics, automation, robotics, and embedded systems.">
+  <title>Mohamed Jasli — Engineering Portfolio</title>
   <style>
     :root {
-      --ink: #17252d;
-      --muted: #596b73;
-      --blue: #12627a;
-      --blue-dark: #0b4054;
-      --paper: #f4f7f8;
-      --white: #fff;
-      --line: #dce5e8;
-      --accent: #d9eff2;
-      --shadow: 0 14px 40px rgba(19, 48, 59, .08);
+      --paper: #fbfaf7;
+      --ink: #1d2526;
+      --muted: #5c6665;
+      --line: #d7d9d3;
+      --accent: #9b3d27;
+      --max: 940px;
     }
 
     * { box-sizing: border-box; }
@@ -23,453 +20,346 @@
 
     body {
       margin: 0;
-      color: var(--ink);
       background: var(--paper);
-      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      font: 16px/1.65 Arial, Helvetica, sans-serif;
     }
 
-    a { color: var(--blue); }
-    a:hover { color: var(--blue-dark); }
+    a {
+      color: inherit;
+      text-decoration-color: #a8aaa3;
+      text-underline-offset: 3px;
+    }
 
-    .wrap {
-      width: min(1080px, calc(100% - 40px));
+    a:hover {
+      color: var(--accent);
+      text-decoration-color: currentColor;
+    }
+
+    .page {
+      width: min(var(--max), calc(100% - 48px));
       margin: 0 auto;
     }
 
-    header {
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      min-height: 68px;
+    .masthead {
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .brand {
-      font-weight: 800;
-      letter-spacing: .02em;
-      color: var(--ink);
+    .wordmark {
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .08em;
       text-decoration: none;
+      text-transform: uppercase;
     }
 
     nav {
       display: flex;
-      flex-wrap: wrap;
       gap: 22px;
+      font-size: .86rem;
     }
 
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: .94rem;
+    nav a { text-decoration: none; }
+
+    .intro {
+      padding: 70px 0 56px;
+      border-bottom: 1px solid var(--line);
     }
 
-    nav a:hover { color: var(--blue); }
-
-    .hero {
-      padding: 78px 0 68px;
-      background:
-        radial-gradient(circle at 87% 20%, rgba(36, 143, 163, .13), transparent 25%),
-        linear-gradient(135deg, #fff 0%, #eff7f8 100%);
-    }
-
-    .eyebrow {
-      color: var(--blue);
-      font-size: .8rem;
-      font-weight: 800;
-      letter-spacing: .14em;
+    .kicker, .section-label {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: .76rem;
+      line-height: 1.4;
+      font-weight: 700;
+      letter-spacing: .13em;
       text-transform: uppercase;
-      margin: 0 0 12px;
     }
 
     h1 {
+      max-width: 760px;
       margin: 0;
-      max-width: 850px;
-      font-size: clamp(2.5rem, 7vw, 5rem);
-      line-height: 1.04;
-      letter-spacing: -.055em;
+      font: 500 clamp(2.65rem, 7vw, 5.2rem)/.99 Georgia, "Times New Roman", serif;
+      letter-spacing: -.045em;
     }
 
-    .hero h2 {
-      margin: 17px 0 0;
-      color: var(--muted);
-      font-size: clamp(1.1rem, 2.6vw, 1.55rem);
-      line-height: 1.45;
-      font-weight: 550;
+    .intro-copy {
+      max-width: 650px;
+      margin: 24px 0 0;
+      color: #424b4b;
+      font-size: 1.06rem;
     }
 
-    .hero-copy {
-      max-width: 680px;
-      margin: 22px 0 0;
-      color: #40545d;
-      font-size: 1.07rem;
-    }
-
-    .actions {
+    .contact-line {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
+      gap: 8px 20px;
+      margin-top: 25px;
+      font-size: .9rem;
     }
-
-    .button {
-      display: inline-block;
-      padding: 11px 17px;
-      border-radius: 8px;
-      background: var(--blue);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .button:hover {
-      background: var(--blue-dark);
-      color: #fff;
-    }
-
-    .button.secondary {
-      background: transparent;
-      color: var(--blue);
-      border: 1px solid #9cbec7;
-    }
-
-    .button.secondary:hover { background: var(--accent); }
-
-    main { padding: 12px 0 62px; }
 
     section {
-      padding-top: 40px;
-      scroll-margin-top: 20px;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      margin: 0 0 18px;
-      font-size: 1.55rem;
-      letter-spacing: -.025em;
-    }
-
-    .section-title::after {
-      content: "";
-      height: 1px;
-      background: var(--line);
-      flex: 1;
-    }
-
-    .about {
-      max-width: 850px;
-      padding: 22px 25px;
-      border-left: 4px solid var(--blue);
-      background: var(--white);
-      box-shadow: var(--shadow);
-      border-radius: 0 12px 12px 0;
-      color: #40545d;
-    }
-
-    .projects {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 30px;
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 22px;
     }
 
-    .card {
-      overflow: hidden;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-top {
-      min-height: 145px;
-      padding: 22px;
-      display: flex;
-      align-items: end;
-      color: #fff;
-      background:
-        linear-gradient(135deg, rgba(9, 48, 65, .92), rgba(18, 98, 122, .78)),
-        repeating-linear-gradient(0deg, transparent 0 23px, rgba(255,255,255,.12) 24px),
-        repeating-linear-gradient(90deg, transparent 0 23px, rgba(255,255,255,.12) 24px);
-    }
-
-    .card:nth-child(2) .card-top {
-      background:
-        linear-gradient(135deg, rgba(9, 48, 65, .92), rgba(43, 124, 129, .76)),
-        repeating-linear-gradient(0deg, transparent 0 23px, rgba(255,255,255,.12) 24px),
-        repeating-linear-gradient(90deg, transparent 0 23px, rgba(255,255,255,.12) 24px);
-    }
-
-    .card-top span {
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      opacity: .86;
-    }
-
-    .card-body { padding: 20px 22px 22px; }
-
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
-      line-height: 1.35;
-    }
-
-    .card p {
+    .section-label {
+      margin: 2px 0 0;
       color: var(--muted);
-      margin: 0 0 12px;
     }
 
-    .card ul {
-      margin: 0;
-      padding-left: 19px;
-      color: #40545d;
+    .section-content > :first-child { margin-top: 0; }
+    .section-content > :last-child { margin-bottom: 0; }
+    .section-content p { margin: 0 0 12px; }
+
+    .project {
+      padding: 0 0 27px;
+      margin: 0 0 27px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .card li { padding: 2px 0; }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 16px;
+    .project:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
     }
 
-    .tag {
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: #edf5f6;
-      color: #285b69;
-      font-size: .78rem;
-      font-weight: 650;
-    }
-
-    .skills {
+    .project-heading {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 42px minmax(0, 1fr);
       gap: 12px;
+      align-items: baseline;
+      margin-bottom: 10px;
     }
 
-    .skill {
-      padding: 17px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 10px;
+    .project-number {
+      color: var(--accent);
+      font: 700 .83rem/1 Arial, Helvetica, sans-serif;
+      letter-spacing: .08em;
     }
 
-    .skill strong {
-      display: block;
-      margin-bottom: 5px;
+    h2 {
+      margin: 0;
+      font: 500 1.55rem/1.2 Georgia, "Times New Roman", serif;
+      letter-spacing: -.02em;
     }
 
-    .skill span {
+    .project p {
+      max-width: 680px;
+      margin: 0 0 10px 54px;
+      color: #424b4b;
+    }
+
+    .project-meta {
+      margin: 14px 0 0 54px;
       color: var(--muted);
-      font-size: .92rem;
+      font-size: .86rem;
     }
 
-    .education {
-      padding: 20px 22px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-
-    .education strong {
-      display: block;
-      font-size: 1.05rem;
-    }
-
-    .education span { color: var(--muted); }
-
-    .contact {
-      padding: 25px;
-      border-radius: 14px;
-      color: #fff;
-      background: var(--blue-dark);
-    }
-
-    .contact h2 {
-      margin: 0 0 7px;
-      font-size: 1.5rem;
-    }
-
-    .contact p {
-      margin: 0 0 17px;
-      color: #d9e9ed;
-    }
-
-    .contact a {
-      color: #fff;
+    .project-meta strong {
+      color: var(--ink);
       font-weight: 700;
     }
 
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
+    .skill-group { margin-bottom: 17px; }
+    .skill-group:last-child { margin-bottom: 0; }
+
+    .skill-group strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: .9rem;
     }
 
-    footer {
+    .skill-group span { color: #424b4b; }
+    .education-title { margin: 0 0 3px; font-weight: 700; }
+    .subtle, .course-list { color: var(--muted); }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
       padding: 22px 0 30px;
       color: var(--muted);
-      font-size: .88rem;
-      text-align: center;
+      font-size: .82rem;
     }
 
-    @media (max-width: 720px) {
-      .nav {
+    @media (max-width: 680px) {
+      .page { width: min(var(--max), calc(100% - 32px)); }
+      .masthead {
         align-items: flex-start;
         flex-direction: column;
-        padding: 15px 0;
-        gap: 8px;
+        padding: 17px 0;
+        gap: 12px;
       }
-
-      nav { gap: 14px; }
-      .hero { padding: 55px 0 48px; }
-      .projects { grid-template-columns: 1fr; }
-      .skills { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 420px) {
-      .wrap { width: min(100% - 28px, 1080px); }
-      .skills { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 2.65rem; }
+      nav { flex-wrap: wrap; gap: 10px 17px; }
+      .intro { padding: 48px 0 40px; }
+      section {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        padding: 27px 0;
+      }
+      .project p, .project-meta { margin-left: 0; }
+      .project-heading { grid-template-columns: 34px minmax(0, 1fr); }
+      .footer { flex-direction: column; gap: 5px; }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#top">MOHAMED JASLI</a>
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
+  <header class="page masthead">
+    <a class="wordmark" href="#top">Mohamed Jasli</a>
+    <nav aria-label="Portfolio sections">
+      <a href="#work">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <div id="top" class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Engineering Technology ·Mechatronics·Automation · Robotics</p>
-      <h1>AUTOMATION ENGINEERING AND ROBOTICS.</h1>
-      <h2>Mohamed Jasli — Electronics &amp; Telecommunication Engineering Technology student</h2>
-      <p class="hero-copy">
-        Interested in automation, embedded systems, robotics, and mechatronics.
-        I work across hardware and software to develop practical engineering projects.
+  <main id="top" class="page">
+    <div class="intro">
+      <p class="kicker">Electronics · Automation · Embedded Systems</p>
+      <h1>Turning engineering concepts into working systems.</h1>
+      <p class="intro-copy">
+        I’m an Electronics and Telecommunication Engineering Technology
+        undergraduate at the Institute of Technology, University of Moratuwa.
+        My work brings together electronics, programming, and control to build
+        practical automated and robotic systems.
       </p>
-      <div class="actions">
-        <a class="button" href="#projects">Explore my projects</a>
-        <a class="button secondary" href="mailto:mhdjazly2k2@gmail.com">Contact me</a>
+      <div class="contact-line">
+        <a href="mailto:mhdjazly2k2@gmail.com">mhdjazly2k2@gmail.com</a>
+        <a href="tel:+94716968646">071-6968646</a>
+        <a href="https://linkedin.com/in/mohamed-jasli-1aa839383"
+           target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
-  </div>
 
-  <main class="wrap">
-    <section id="about">
-      <h2 class="section-title">About</h2>
-      <div class="about">
-        I am an Electronics and Telecommunication Engineering Technology
-        undergraduate with hands-on experience in PLC and HMI programming,
-        embedded systems, and robotics. My interests include sensor integration,
-        PID control, industrial networking, and automated electromechanical systems.
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2 class="section-title">Selected Projects</h2>
-      <div class="projects">
-        <article class="card">
-          <div class="card-top"><span>Robotics · Embedded systems</span></div>
-          <div class="card-body">
-            <h3>Line-Following Robot</h3>
-            <p>A mobile robot designed to follow a marked route using an infrared sensor array.</p>
-            <ul>
-              <li>Built with an Arduino or ESP32, motor-driver module, and DC geared motors.</li>
-              <li>Programmed control logic in C++ and calibrated sensors and motors.</li>
-              <li>Tested on straight routes and curves and refined tracking performance.</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">C++</span>
-              <span class="tag">Arduino / ESP32</span>
-              <span class="tag">IR sensors</span>
-              <span class="tag">Motor control</span>
-            </div>
+    <section id="work">
+      <h2 class="section-label">Selected projects</h2>
+      <div class="section-content">
+        <article class="project">
+          <div class="project-heading">
+            <span class="project-number">01</span>
+            <h2>Line-Following Robot</h2>
           </div>
+          <p>
+            Designed and built a mobile robot that follows a marked route. The
+            system uses an infrared sensor array to detect the line and DC geared
+            motors to drive the robot.
+          </p>
+          <p>
+            I programmed the control logic in C++ and calibrated the sensors and
+            motors. Testing on straight sections and curves helped identify
+            tracking issues and refine the robot’s performance.
+          </p>
+          <p class="project-meta">
+            <strong>Tools</strong> &nbsp; Arduino or ESP32 · IR sensor array ·
+            Motor driver · C++
+          </p>
         </article>
 
-        <article class="card">
-          <div class="card-top"><span>IoT · Maritime monitoring</span></div>
-          <div class="card-body">
-            <h3>Low-Cost Autonomous Maritime Surveillance Buoy</h3>
-            <p>A two-ESP32 system for gathering and viewing maritime and environmental readings.</p>
-            <ul>
-              <li>Collects underwater acoustic, sonar, GPS, weather, and battery data.</li>
-              <li>Uses FFT features for acoustic analysis and sonar readings to estimate object distance and relative speed.</li>
-              <li>Sends processed readings over LoRa to a gateway; a Wi-Fi dashboard displays data and alerts.</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">ESP32</span>
-              <span class="tag">LoRa</span>
-              <span class="tag">C++</span>
-              <span class="tag">HTML / CSS / JavaScript</span>
-            </div>
+        <article class="project">
+          <div class="project-heading">
+            <span class="project-number">02</span>
+            <h2>Low-Cost Autonomous Maritime Surveillance Buoy</h2>
           </div>
+          <p>
+            Developed a two-ESP32 buoy system to gather underwater acoustic,
+            sonar, GPS, weather, and battery data. Acoustic readings are analyzed
+            using FFT features, while sonar data is used to detect objects and
+            estimate distance and relative speed.
+          </p>
+          <p>
+            Processed readings are sent over LoRa to a second ESP32 gateway. A
+            Wi-Fi dashboard makes the data available on a PC or mobile device,
+            with visual and audible alerts for selected warning conditions.
+          </p>
+          <p class="project-meta">
+            <strong>Tools</strong> &nbsp; ESP32 · LoRa · C++ · Arduino IDE ·
+            HTML · CSS · JavaScript
+          </p>
         </article>
       </div>
-      <!-- Add project photos, a demo video, or source-code links inside each project card when available. -->
     </section>
 
     <section id="skills">
-      <h2 class="section-title">Skills &amp; Tools</h2>
-      <div class="skills">
-        <div class="skill"><strong>Automation</strong><span>PLC Ladder Logic, Xinje, HMI</span></div>
-        <div class="skill"><strong>Programming</strong><span>C++, Python</span></div>
-        <div class="skill"><strong>Electronics</strong><span>Circuit design, simulation, troubleshooting</span></div>
-        <div class="skill"><strong>Design software</strong><span>AutoCAD, MATLAB, SolidWorks, Fusion, EasyEDA</span></div>
-        <div class="skill"><strong>Embedded tools</strong><span>Arduino IDE, ESP32</span></div>
-        <div class="skill"><strong>Other software</strong><span>STEP 7 MicroWIN, Microsoft Office, XAMPP, phpMyAdmin</span></div>
-        <div class="skill"><strong>Working style</strong><span>Teamwork, communication, critical thinking, time management</span></div>
-        <div class="skill"><strong>Languages</strong><span>English, Sinhala, Tamil</span></div>
+      <h2 class="section-label">Skills &amp; tools</h2>
+      <div class="section-content">
+        <div class="skill-group">
+          <strong>Automation and controls</strong>
+          <span>PLC programming (Ladder Logic, Xinje), HMI, PID control concepts, pneumatic systems</span>
+        </div>
+        <div class="skill-group">
+          <strong>Programming and embedded systems</strong>
+          <span>C++, Python, Arduino IDE, ESP32</span>
+        </div>
+        <div class="skill-group">
+          <strong>Electronics and design</strong>
+          <span>Circuit design and simulation, Autodesk Fusion (PCB design), EasyEDA</span>
+        </div>
+        <div class="skill-group">
+          <strong>Software</strong>
+          <span>AutoCAD, Siemens STEP 7 MicroWIN, MATLAB, SolidWorks, Microsoft Office, XAMPP Control Panel, phpMyAdmin</span>
+        </div>
+        <div class="skill-group">
+          <strong>Professional skills</strong>
+          <span>Teamwork, communication, critical thinking, time management</span>
+        </div>
       </div>
     </section>
 
     <section id="education">
-      <h2 class="section-title">Education &amp; Activities</h2>
-      <div class="education">
-        <strong>National Diploma in Electronics and Telecommunication Engineering Technology</strong>
-        <span>Institute of Technology, University of Moratuwa</span>
-        <p><strong>Activities:</strong> Member, ET Community; Member, Robotic Innovation Club — NDT.</p>
-        <p><strong>Courses:</strong> PLC Programming (SLIR, 2026); PCB Design (SFS Academy, 2026);
-          English for Employment (OUSL, 2023); AutoCAD (University of Colombo School of Computing, 2023);
-          Java Programming (online course, 2024).</p>
+      <h2 class="section-label">Education &amp; training</h2>
+      <div class="section-content">
+        <p class="education-title">
+          National Diploma in Electronics and Telecommunication Engineering Technology
+        </p>
+        <p class="subtle">Institute of Technology, University of Moratuwa</p>
+        <p class="course-list">
+          <strong>Additional courses:</strong> PLC Programming — SLIR (2026);
+          PCB Design — SFS Academy (2026); Short Course in English for Employment
+          — OUSL (2023); AutoCAD — University of Colombo School of Computing
+          (2023); Java Programming — online course (2024).
+        </p>
+        <p class="course-list">
+          <strong>Activities:</strong> Member, ET Community; Member, Robotic
+          Innovation Club — NDT.
+        </p>
+        <p class="course-list">
+          <strong>Languages:</strong> English, Sinhala, Tamil.
+        </p>
       </div>
     </section>
 
     <section id="contact">
-      <div class="contact">
-        <h2>Let’s connect</h2>
-        <p>For engineering, automation, robotics, or embedded-systems opportunities, contact me here:</p>
-        <div class="contact-links">
-          <a href="mailto:mhdjazly2k2@gmail.com">mhdjazly2k2@gmail.com</a>
-          <a href="tel:+94716968646">071-6968646</a>
-          <a href="https://linkedin.com/in/mohamed-jasli-1aa839383" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
-        </div>
+      <h2 class="section-label">Contact</h2>
+      <div class="section-content">
+        <p>
+          I’m interested in practical work involving automation, robotics,
+          electronics, and embedded systems.
+        </p>
+        <p>
+          <a href="mailto:mhdjazly2k2@gmail.com">mhdjazly2k2@gmail.com</a><br>
+          071-6968646<br>
+          <a href="https://linkedin.com/in/mohamed-jasli-1aa839383"
+             target="_blank" rel="noopener noreferrer">linkedin.com/in/mohamed-jasli-1aa839383</a>
+        </p>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">© Mohamed Jasli · Engineering Portfolio</div>
+  <footer class="page footer">
+    <span>Mohamed Jasli · Engineering portfolio</span>
+    <a href="#top">Back to top ↑</a>
   </footer>
 </body>
 </html>
